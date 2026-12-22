@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WHY DAILY 증시노트 v2 — 마켓 대시보드</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>WHY DAILY 증시노트 — 마켓 대시보드</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -1469,10 +1472,11 @@
           </div>
         </div>
         <div class="topbar-right">
-          <div class="status-badge" title="실제 API 연동 전 프로토타입 화면입니다.">
+          <div class="status-badge" title="GitHub Actions 정기 자동 갱신 데이터">
             <span class="status-dot"></span>
-            <span>정기 갱신형 <span class="hide-sm">· v2 프로토타입</span></span>
+            <span>정기 자동 갱신 <span class="hide-sm">· LIVE</span></span>
           </div>
+          <button type="button" class="btn-ghost" id="btnRefreshData" aria-label="최신 데이터 새로고침" title="최신 data.json 즉시 다시 불러오기">새로고침</button>
           <button type="button" class="btn-ghost" id="btnOpenJson" aria-label="data.json 스키마 보기">JSON 스키마</button>
         </div>
       </div>
@@ -1493,11 +1497,10 @@
   <main class="container">
     <!-- Data Integrity Notice -->
     <div class="notice-strip">
-      <div>
-        <strong>샘플/예시 데이터 포함 (연동 전 프로토타입)</strong> — 기준일 <strong>2026.12.21(월)</strong> ·
-        <span class="anchor-pill">기준 앵커</span> 표시 수치(코스피·코스닥·환율·수급·주요 종목 등락률·일정)만 확인된 값이며, 나머지는 예시입니다.
+      <div id="metaNoticeText">
+        <strong>정기 자동 갱신 데이터</strong> — 최신 시장 스냅샷을 불러오는 중입니다.
       </div>
-      <div class="tabular" id="metaUpdatedAt" style="font-size:11.5px; color:#64748B;">업데이트: 2026.12.21 19:00 KST</div>
+      <div class="tabular" id="metaUpdatedAt" style="font-size:11.5px; color:#64748B;">업데이트: 확인 중...</div>
     </div>
 
     <!-- SECTION: 5-CARD CORE INDICES STRIP -->
@@ -1616,7 +1619,7 @@
           <div class="section-head" style="margin-bottom:10px; align-items:center;">
             <div>
               <h3 style="font-size:15px; font-weight:800; color:var(--navy);">투자자별 수급 요약</h3>
-              <div class="section-desc">2026.12.21 확정 <span class="anchor-pill">기준 앵커</span></div>
+              <div class="section-desc" id="krFlowDateDesc">최신 확정 <span class="anchor-pill">기준 앵커</span></div>
             </div>
             <div class="flow-toggle" id="flowMarketToggle">
               <button type="button" class="active" data-mkt="kospi">코스피</button>
@@ -1714,8 +1717,8 @@
     <div class="container">
       <div class="footer-inner">
         <div>
-          <strong style="color:var(--navy);">WHY DAILY 증시노트 v2</strong> · 샘플/예시 데이터 포함 (실제 연동 전 프로토타입)<br />
-          본 화면은 투자 권유가 아닌 정보 요약용 UI 프로토타입입니다. 실제 투자 판단 전 공식 시세를 확인하세요.
+          <strong style="color:var(--navy);">WHY DAILY 증시노트</strong> · 정기 자동 갱신 마켓 대시보드<br />
+          본 화면은 투자 권유가 아닌 정보 요약용 대시보드입니다. 실제 투자 판단 전 공식 시세를 확인하세요.
         </div>
         <div style="text-align:right;">
           <div>연동 규격: <code>data.json</code> 정적 스키마 분리 설계 (10대 지수·4대 선물·12테마 전광판)</div>
@@ -1745,7 +1748,7 @@
     <div class="modal-box" style="max-width:680px;">
       <div class="modal-head">
         <div>
-          <h3 id="jsonModalTitle" style="font-size:17px; font-weight:800; color:var(--navy);">data.json v2 데이터 스키마 미리보기</h3>
+          <h3 id="jsonModalTitle" style="font-size:17px; font-weight:800; color:var(--navy);">data.json 데이터 스키마 미리보기</h3>
           <div style="font-size:12px; color:var(--muted);">10대 지수(5×2), 4대 선물, 한·미 10년물·DXY, 국내 거래대금순 종목, 미국 12테마 전광판 구조</div>
         </div>
         <button type="button" class="modal-close" id="btnCloseJson" aria-label="닫기">×</button>
@@ -2623,9 +2626,15 @@
       if (typeof Chart === "undefined" || state.activeTab !== "macro") return;
 
       const yieldCanvas = document.getElementById("yieldChart");
-      if (yieldCanvas && !charts.yield) {
-        const kr10 = DASHBOARD_DATA.macroAssets.find(m => m.id === "kr10y").numericVal;
-        const us10 = DASHBOARD_DATA.macroAssets.find(m => m.id === "us10y").numericVal;
+      if (yieldCanvas) {
+        const kr10Asset = DASHBOARD_DATA.macroAssets.find(m => m.id === "kr10y");
+        const us10Asset = DASHBOARD_DATA.macroAssets.find(m => m.id === "us10y");
+        const kr10 = kr10Asset ? kr10Asset.numericVal : 0;
+        const us10 = us10Asset ? us10Asset.numericVal : 0;
+        if (charts.yield) {
+          charts.yield.data.datasets[0].data = [kr10, us10];
+          charts.yield.update();
+        } else {
         charts.yield = new Chart(yieldCanvas, {
           type: "bar",
           data: {
@@ -2648,6 +2657,7 @@
             }
           }
         });
+        }
       }
 
       const macroCanvas = document.getElementById("macroTrendChart");
@@ -2710,7 +2720,8 @@
     }
 
     function openKrStockModal(item) {
-      document.getElementById("modalBadge").innerHTML = `<span class="tag">${item.sector}</span> ${item.pctAnchor ? '<span class="anchor-pill">2026.12.21 앵커</span>' : '<span class="sample-pill">예시</span>'}`;
+      const refAnchorLabel = getMetaRefDateLabel().dot || "기준";
+      document.getElementById("modalBadge").innerHTML = `<span class="tag">${item.sector}</span> ${item.pctAnchor ? `<span class="anchor-pill">${refAnchorLabel} 앵커</span>` : '<span class="sample-pill">참고</span>'}`;
       document.getElementById("modalTitle").textContent = item.name;
       document.getElementById("modalSub").textContent = `종목코드 ${item.code} · 국내 증시`;
       document.getElementById("modalBody").innerHTML = `
@@ -2828,9 +2839,64 @@
       });
     }
 
-    // Init
-    function init() {
-      document.getElementById("metaUpdatedAt").textContent = `업데이트: ${DASHBOARD_DATA.meta.updatedAt}`;
+    let eventsBound = false;
+    let lastFetchTime = 0;
+    let isFetchingData = false;
+    const AUTO_REFRESH_MIN_INTERVAL_MS = 30000;
+
+    function getMetaRefDateLabel() {
+      const meta = (DASHBOARD_DATA && DASHBOARD_DATA.meta) || {};
+      const rawRef = meta.referenceDate || meta.as_of || meta.asOf || "";
+      const rawUpdated = meta.updatedAt || meta.updated_at || meta.timestamp || "";
+      const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+
+      const mIso = String(rawRef).match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+      if (mIso) {
+        const y = Number(mIso[1]), mo = Number(mIso[2]), d = Number(mIso[3]);
+        const dt = new Date(y, mo - 1, d);
+        const dot = `${y}.${String(mo).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+        return { dot, withDay: `${dot}(${weekdays[dt.getDay()]})` };
+      }
+
+      const mUpd = String(rawUpdated).match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+      if (mUpd) {
+        const y = Number(mUpd[1]), mo = Number(mUpd[2]), d = Number(mUpd[3]);
+        const dt = new Date(y, mo - 1, d);
+        const dot = `${y}.${String(mo).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+        return { dot, withDay: `${dot}(${weekdays[dt.getDay()]})` };
+      }
+
+      return { dot: "", withDay: "" };
+    }
+
+    function updateMetaBanner(isLiveFetched) {
+      const meta = (DASHBOARD_DATA && DASHBOARD_DATA.meta) || {};
+      const updatedText = meta.updatedAt || meta.updated_at || meta.as_of || meta.timestamp || "-";
+      const refInfo = getMetaRefDateLabel();
+
+      const updatedEl = document.getElementById("metaUpdatedAt");
+      if (updatedEl) {
+        updatedEl.textContent = `업데이트: ${updatedText}`;
+      }
+
+      const noticeEl = document.getElementById("metaNoticeText");
+      if (noticeEl) {
+        const datePart = refInfo.withDay ? `기준일 <strong>${refInfo.withDay}</strong> · ` : "";
+        const sourceLabel = isLiveFetched || meta.dataMode === "live_scheduled_json"
+          ? "<strong>정기 자동 갱신 데이터</strong>"
+          : "<strong>내장 스냅샷 데이터</strong>";
+        noticeEl.innerHTML = `${sourceLabel} — ${datePart}<span class="anchor-pill">기준 앵커</span> 표시 항목은 확인된 마감·확정 수치입니다.`;
+      }
+
+      const krFlowDateEl = document.getElementById("krFlowDateDesc");
+      if (krFlowDateEl) {
+        krFlowDateEl.innerHTML = `${refInfo.dot || "최신"} 확정 <span class="anchor-pill">기준 앵커</span>`;
+      }
+    }
+
+    // Init / Render
+    function renderAll(isLiveFetched = false) {
+      updateMetaBanner(isLiveFetched);
       if (DASHBOARD_DATA.config && DASHBOARD_DATA.config.ctaTitle) {
         const ctaEl = document.querySelector(".cta-title");
         if (ctaEl) ctaEl.textContent = DASHBOARD_DATA.config.ctaTitle;
@@ -2847,26 +2913,66 @@
       renderUsWallboard();
       renderCalendar();
       renderIpos();
-      bindEvents();
+      if (state.activeTab === "macro") initMacroTabCharts();
+      if (!eventsBound) {
+        bindEvents();
+        const refreshBtn = document.getElementById("btnRefreshData");
+        if (refreshBtn) {
+          refreshBtn.addEventListener("click", () => fetchLatestDashboardData({ manual: true }));
+        }
+        eventsBound = true;
+      }
     }
 
-    async function loadDashboardDataAndInit() {
+    async function fetchLatestDashboardData({ manual = false, initial = false } = {}) {
+      if (isFetchingData) return;
+      isFetchingData = true;
+      const refreshBtn = document.getElementById("btnRefreshData");
+      if (manual && refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "갱신 중...";
+      }
+
+      let liveLoaded = false;
       try {
-        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch('./data.json?t=' + Date.now(), {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' }
+        });
         if (res.ok) {
           const liveData = await res.json();
           if (liveData && Array.isArray(liveData.indices) && Array.isArray(liveData.usThemes)) {
             DASHBOARD_DATA = liveData;
+            liveLoaded = true;
+            lastFetchTime = Date.now();
           }
         }
       } catch (err) {
-        // 로컬 file:// 미리보기 등 네트워크 미지원 환경에서는 내장 스냅샷 데이터를 그대로 사용합니다.
+        // 로컬 file:// 미리보기 등 네트워크 미지원 환경에서는 내장 스냅샷 데이터를 유지합니다.
         console.info("data.json 로드 생략 (내장 스냅샷 사용):", err);
+      } finally {
+        isFetchingData = false;
+        if (manual && refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "새로고침";
+        }
       }
-      init();
+
+      if (initial || liveLoaded) {
+        renderAll(liveLoaded);
+      }
+      if (manual) {
+        showToast(liveLoaded ? "최신 시장 데이터를 불러왔습니다." : "새로고침 실패 (기존 화면을 유지합니다).");
+      }
     }
 
-    window.addEventListener("DOMContentLoaded", loadDashboardDataAndInit);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - lastFetchTime > AUTO_REFRESH_MIN_INTERVAL_MS) {
+        fetchLatestDashboardData({ manual: false, initial: false });
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => fetchLatestDashboardData({ manual: false, initial: true }));
   </script>
 </body>
 </html>
