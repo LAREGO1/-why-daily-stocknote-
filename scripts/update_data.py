@@ -8,7 +8,7 @@ WHY DAILY 증시노트 — data.json 정기 자동 갱신 스크립트
   국내 주요 종목, 미국 12테마 상장 종목 시세를 수집합니다.
 - 선택 사항: 환경변수 ECOS_API_KEY가 설정되어 있으면 한국은행 ECOS API로
   한국 국고채 10년물 금리를 자동 갱신합니다.
-- 비상장(SPCX), 코스피 야간선물, KRX 수동 항목, 공모주 일정 등은
+- 코스피 야간선물, KRX 수동 항목, 공모주 일정 등은
   기존 data.json 값을 안전하게 보존합니다.
 - NaN / 빈 응답 / 일시적 네트워크 오류 시 기존 정상 데이터를 덮어쓰지 않습니다.
 """
@@ -75,8 +75,6 @@ KR_STOCK_SYMBOLS: Dict[str, str] = {
     "207940": "207940.KS",  # 삼성바이오로직스
 }
 
-# 비상장/수동 관리 티커 (자동 조회 제외)
-SKIP_TICKERS = {"SPCX"}
 
 
 def is_valid_number(val: Any) -> bool:
@@ -293,7 +291,7 @@ def main() -> None:
         for bucket in ("stocks", "extras"):
             for stock in theme.get(bucket, []):
                 ticker = stock.get("ticker", "").strip().upper()
-                if not ticker or stock.get("isPrivate") or ticker in SKIP_TICKERS:
+                if not ticker or stock.get("isPrivate"):
                     continue
                 q = fetch_quote(ticker)
                 if not q:
