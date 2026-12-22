@@ -44,9 +44,21 @@ INDEX_SYMBOLS: Dict[str, str] = {
     # 미지원 시 기존 data.json 값을 보존합니다.
 }
 
-# 2. 선물 심볼 매핑 (코스피 야간선물·국내 지수 선물은 yfinance 미지원 시 기존 값 유지)
+# 2. 선물 심볼 매핑 (yfinance)
 FUTURES_SYMBOLS: Dict[str, str] = {
     "nqf": "NQ=F",
+}
+
+# 2-1. 국내 선물/지수 연동 매핑 (Naver Finance JSON API, API 키 불필요)
+# - k200f: 코스피200 선물 (FUT, 실시간/20분 지연 시세)
+# - kq150f: 무료 미인증 선물 API 미제공으로 코스닥150 현물 지수(KQI150) 연동
+NAVER_FUTURES_MAP: Dict[str, Tuple[str, str]] = {
+    "k200f": ("FUT", "자동 갱신"),
+    "kq150f": ("KQI150", "자동 갱신 (지수 연동)"),
+}
+
+NAVER_HEADERS: Dict[str, str] = {
+    "User-Agent": "Mozilla/5.0 (compatible; WHY-DAILY-Bot/1.0; +https://github.com/LAREGO1/-why-daily-stocknote-)"
 }
 
 # 3. 매크로 자산 심볼 매핑
@@ -126,6 +138,86 @@ def fetch_quote(symbol: str, period: str = "1mo") -> Optional[Tuple[float, float
         return None
 
 
+def _parse_num(raw: Any) -> Optional[float]:
+    if raw is None:
+        return None
+    try:
+        cleaned = str(raw).replace(",", "").strip()
+        val = float(cleaned)
+        return val if math.isfinite(val) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def fetch_naver_index(item_code: str) -> Optional[Tuple[float, float, float, str]]:
+    """
+    Naver Finance 모바일 JSON API로 국내 선물/지수 시세 조회.
+    반환값: (현재가, 전일대비, 등락률%, localTradedAt)
+    """
+    url = f"https://m.stock.naver.com/api/index/{item_code}/basic"
+    try:
+        res = requests.get(url, headers=NAVER_HEADERS, timeout=10)
+        res.raise_for_status()
+        payload = res.json()
+        last = _parse_num(payload.get("closePrice"))
+        diff = _parse_num(payload.get("compareToPreviousClosePrice"))
+        pct = _parse_num(payload.get("fluctuationsRatio"))
+        traded_at = str(payload.get("localTradedAt", ""))
+        if last is None or diff is None or pct is None:
+            return None
+        return (last, diff, pct, traded_at)
+    except Exception as exc:
+        print(f"[SKIP] Naver {item_code} 조회 실패: {exc}")
+        return None
+
+
+def fetch_naver_kr10y() -> Optional[Tuple[float, float, float, List[float], str]]:
+    """
+    Naver Finance MarketIndex JSON API로 한국 국고채 10년물(KR10YT=RR) 실시간 금리 및 최근 7거래일 추이 조회.
+    반환값: (금리%, 전일대비%p, 등락률%, 최근 7개 금리 스파크라인, localTradedAt)
+    """
+    detail_url = "https://m.stock.naver.com/front-api/marketIndex/productDetail?category=bond&reutersCode=KR10YT=RR"
+    prices_url = "https://m.stock.naver.com/front-api/marketIndex/prices?category=bond&reutersCode=KR10YT=RR&page=1"
+    try:
+        res = requests.get(detail_url, headers=NAVER_HEADERS, timeout=10)
+        res.raise_for_status()
+        detail = res.json()
+        if not detail.get("isSuccess"):
+            return None
+        result = detail.get("result") or {}
+        last = _parse_num(result.get("closePrice"))
+        diff = _parse_num(result.get("fluctuations"))
+        pct = _parse_num(result.get("fluctuationsRatio"))
+        traded_at = str(result.get("localTradedAt", ""))
+        if last is None or diff is None or pct is None:
+            return None
+
+        # Sparkline: 최근 6거래일 종가 + 오늘 실시간 값 (오래된 순 -> 최신 순)
+        spark: List[float] = []
+        try:
+            pres = requests.get(prices_url, headers=NAVER_HEADERS, timeout=10)
+            pres.raise_for_status()
+            pdata = pres.json()
+            rows = pdata.get("result") or []
+            hist_vals = []
+            for row in rows:
+                v = _parse_num(row.get("closePrice"))
+                if v is not None:
+                    hist_vals.append(round(v, 2))
+            if hist_vals:
+                spark = list(reversed(hist_vals[:6])) + [round(last, 2)]
+        except Exception as exc:
+            print(f"[WARN] Naver KR10YT=RR 일별 추이 조회 실패: {exc}")
+
+        if not spark:
+            spark = [round(last, 2)]
+
+        return (last, diff, pct, spark, traded_at)
+    except Exception as exc:
+        print(f"[SKIP] Naver KR10YT=RR 조회 실패: {exc}")
+        return None
+
+
 def fetch_ecos_kr10y(api_key: str) -> Optional[Tuple[float, float, float, List[float]]]:
     """
     한국은행 ECOS API로 국고채 10년물 금리 조회 (선택 사항).
@@ -186,9 +278,24 @@ def main() -> None:
         updated_count += 1
         print(f"[OK] 지수 {idx['name']} ({sym}): {idx['value']} ({idx['pct']:+.2f}%)")
 
-    # 2. 선물 갱신 (NQ=F)
+    # 2. 선물 갱신 (NQ=F + Naver 국내 선물/지수 연동)
     for fut in data.get("futures", []):
-        sym = FUTURES_SYMBOLS.get(fut.get("id", ""))
+        fid = fut.get("id", "")
+        if fid in NAVER_FUTURES_MAP:
+            item_code, badge_label = NAVER_FUTURES_MAP[fid]
+            nq = fetch_naver_index(item_code)
+            if not nq:
+                continue
+            last, diff, pct, _ = nq
+            fut["value"] = f"{last:,.2f}"
+            fut["change"] = fmt_sign(diff, 2)
+            fut["pct"] = round(pct, 2)
+            fut["badge"] = badge_label
+            updated_count += 1
+            print(f"[OK] 선물 {fut['name']} (Naver {item_code}): {fut['value']} ({fut['pct']:+.2f}%)")
+            continue
+
+        sym = FUTURES_SYMBOLS.get(fid)
         if not sym:
             continue
         q = fetch_quote(sym)
@@ -206,6 +313,22 @@ def main() -> None:
     for asset in data.get("macroAssets", []):
         aid = asset.get("id", "")
         if aid == "kr10y":
+            nk = fetch_naver_kr10y()
+            if nk:
+                last, diff, pct, spark, _ = nk
+                asset["cat"] = "채권 · KR10YT=RR"
+                asset["value"] = f"{last:.2f}%"
+                asset["numericVal"] = round(last, 2)
+                asset["change"] = fmt_sign(diff, 2, "%p")
+                asset["pct"] = round(pct, 2)
+                if len(spark) >= 2:
+                    asset["spark"] = spark
+                    asset["range"] = f"{min(spark):.2f}% ~ {max(spark):.2f}%"
+                asset["isAnchor"] = True
+                updated_count += 1
+                print(f"[OK] Naver 한국 10년물 (KR10YT=RR): {asset['value']} ({asset['change']}, {asset['pct']:+.2f}%)")
+                continue
+
             ecos_key = os.environ.get("ECOS_API_KEY", "").strip()
             if ecos_key:
                 eq = fetch_ecos_kr10y(ecos_key)
