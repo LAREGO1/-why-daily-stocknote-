@@ -3,7 +3,7 @@
     "brand": "WHY DAILY 증시노트",
     "version": "2.0",
     "referenceDate": "2026-12-23",
-    "updatedAt": "2026.12.23 09:35 KST",
+    "updatedAt": "2026.12.23 10:33 KST",
     "dataMode": "live_scheduled_json",
     "note": "주요 지수·선물·매크로·국내/미국 종목은 정기 자동 갱신되며, 수급·일정·공모주·야간선물·밸류업 등 일부 항목은 수동/참고 데이터입니다."
   },
@@ -17,9 +17,9 @@
       "id": "kospi",
       "name": "코스피",
       "code": "KS11",
-      "value": "5,267.50",
-      "change": "-22.84",
-      "pct": -0.43,
+      "value": "5,257.59",
+      "change": "-32.75",
+      "pct": -0.62,
       "isAnchor": true,
       "featured": true,
       "note": "2026.12.21 마감 기준 앵커"
@@ -28,9 +28,9 @@
       "id": "kosdaq",
       "name": "코스닥",
       "code": "KQ11",
-      "value": "740.68",
-      "change": "-18.51",
-      "pct": -2.44,
+      "value": "742.65",
+      "change": "-16.54",
+      "pct": -2.18,
       "isAnchor": true,
       "featured": true,
       "note": "2026.12.21 마감 기준 앵커"
@@ -39,9 +39,9 @@
       "id": "sp500",
       "name": "S&P 500",
       "code": "^GSPC",
-      "value": "7,349.16",
-      "change": "+47.83",
-      "pct": 0.66,
+      "value": "7,318.07",
+      "change": "-31.09",
+      "pct": -0.42,
       "isAnchor": true,
       "featured": true,
       "note": "샘플/예시 데이터"
@@ -72,9 +72,9 @@
       "id": "dji",
       "name": "다우존스",
       "code": "^DJI",
-      "value": "49,799.83",
-      "change": "+225.20",
-      "pct": 0.45,
+      "value": "49,781.23",
+      "change": "-18.60",
+      "pct": -0.04,
       "isAnchor": true,
       "featured": false,
       "note": "샘플/예시 데이터"
@@ -94,9 +94,9 @@
       "id": "n225",
       "name": "닛케이225",
       "code": "^N225 · 일본",
-      "value": "60,735.79",
-      "change": "-702.97",
-      "pct": -1.14,
+      "value": "60,743.99",
+      "change": "-694.77",
+      "pct": -1.13,
       "isAnchor": true,
       "featured": false,
       "note": "샘플/예시 데이터 (일본 대표 지수)"
@@ -130,9 +130,9 @@
       "id": "nqf",
       "name": "나스닥100 선물",
       "code": "NQ=F",
-      "value": "27,852.00",
-      "change": "-325.50",
-      "pct": -1.16,
+      "value": "27,836.25",
+      "change": "-341.25",
+      "pct": -1.21,
       "isNight": false,
       "badge": "자동 갱신"
     },
@@ -140,9 +140,9 @@
       "id": "k200f",
       "name": "코스피200 선물",
       "code": "K200F",
-      "value": "802.10",
-      "change": "+16.65",
-      "pct": 2.12,
+      "value": "799.95",
+      "change": "+14.50",
+      "pct": 1.85,
       "isNight": false,
       "badge": "자동 갱신"
     },
@@ -150,9 +150,9 @@
       "id": "kq150f",
       "name": "코스닥150 선물 (지수 연동)",
       "code": "KQI150",
-      "value": "1,210.02",
-      "change": "+8.83",
-      "pct": 0.74,
+      "value": "1,195.49",
+      "change": "-5.70",
+      "pct": -0.47,
       "isNight": false,
       "badge": "자동 갱신 (지수 연동)"
     },
@@ -194,10 +194,10 @@
       "id": "kr10y",
       "label": "한국 10년물 국채금리",
       "cat": "채권 · KR10YT=RR",
-      "value": "3.65%",
-      "numericVal": 3.65,
-      "change": "-0.01%p",
-      "pct": -0.25,
+      "value": "3.67%",
+      "numericVal": 3.67,
+      "change": "+0.02%p",
+      "pct": 0.58,
       "isAnchor": true,
       "spark": [
         3.59,
@@ -206,7 +206,7 @@
         3.68,
         3.66,
         3.65,
-        3.65
+        3.67
       ],
       "range": "3.58% ~ 3.68%",
       "comment": "국내 장기 성장 기대와 물가·재정 수급을 반영하는 대표 장기 지표입니다."
@@ -215,10 +215,10 @@
       "id": "dxy",
       "label": "달러인덱스 (DXY)",
       "cat": "외환 · DX-Y.NYB",
-      "value": "106.13",
-      "numericVal": 106.13,
-      "change": "-0.03",
-      "pct": -0.03,
+      "value": "106.17",
+      "numericVal": 106.17,
+      "change": "+0.01",
+      "pct": 0.01,
       "isAnchor": true,
       "spark": [
         105.92,
@@ -227,7 +227,7 @@
         106.05,
         106.29,
         106.16,
-        106.13
+        106.17
       ],
       "range": "102.2 ~ 104.1",
       "comment": "주요 6개 통화 대비 달러 강도를 나타내며, 신흥국 증시와 원자재 가격에 역상관 경향을 보입니다."
@@ -236,10 +236,10 @@
       "id": "usdkrw",
       "label": "원·달러 환율",
       "cat": "외환 · 15:30 마감",
-      "value": "1,339.2원",
-      "numericVal": 1339.2,
-      "change": "+7.7원",
-      "pct": 0.58,
+      "value": "1,337.3원",
+      "numericVal": 1337.3,
+      "change": "+5.8원",
+      "pct": 0.43,
       "isAnchor": true,
       "spark": [
         1323.2,
@@ -248,7 +248,7 @@
         1338.8,
         1342.4,
         1331.5,
-        1339.2
+        1337.3
       ],
       "range": "1,326 ~ 1,352원",
       "comment": "2026.12.21 15:30 정규장 마감 기준(1,332.4원, -5.7원) 확인된 앵커 수치입니다."
@@ -257,10 +257,10 @@
       "id": "btc",
       "label": "비트코인 (BTC)",
       "cat": "가상자산",
-      "value": "$47,475",
-      "numericVal": 47475.0,
-      "change": "+$2,491",
-      "pct": 5.54,
+      "value": "$47,231",
+      "numericVal": 47231.0,
+      "change": "+$2,247",
+      "pct": 5.0,
       "isAnchor": true,
       "spark": [
         43989.0,
@@ -269,7 +269,7 @@
         47047.0,
         46406.0,
         44984.0,
-        47475.0
+        47231.0
       ],
       "range": "$96,500 ~ $104,800",
       "comment": "12월 21일 디지털자산 과세 워킹그룹 출범 등 정책 뉴스와 함께 글로벌 위험선호 심리를 점검하는 지표입니다."
@@ -278,10 +278,10 @@
       "id": "wti",
       "label": "WTI 국제유가",
       "cat": "에너지",
-      "value": "$84.27",
-      "numericVal": 84.27,
-      "change": "+$2.33",
-      "pct": 2.84,
+      "value": "$84.17",
+      "numericVal": 84.17,
+      "change": "+$2.23",
+      "pct": 2.72,
       "isAnchor": true,
       "spark": [
         77.52,
@@ -290,7 +290,7 @@
         81.51,
         81.25,
         81.94,
-        84.27
+        84.17
       ],
       "range": "$68.90 ~ $73.40",
       "comment": "동절기 수요와 산유국 공급 변수에 따른 물가 경로를 체크합니다."
@@ -299,10 +299,10 @@
       "id": "gold",
       "label": "금 (Gold)",
       "cat": "귀금속",
-      "value": "$3,616.5",
-      "numericVal": 3616.5,
-      "change": "-$19.4",
-      "pct": -0.53,
+      "value": "$3,614.2",
+      "numericVal": 3614.2,
+      "change": "-$21.7",
+      "pct": -0.6,
       "isAnchor": true,
       "spark": [
         3689.6,
@@ -311,7 +311,7 @@
         3734.6,
         3677.9,
         3635.9,
-        3616.5
+        3614.2
       ],
       "range": "$2,680 ~ $2,768",
       "comment": "실질금리 방향과 글로벌 중앙은행 수요가 지지하는 대표 안전자산입니다."
@@ -376,11 +376,11 @@
       "name": "삼성전자",
       "code": "005930",
       "sector": "AI·반도체",
-      "price": 183700,
+      "price": 183400,
       "priceAnchor": true,
-      "pct": 2.68,
+      "pct": 2.52,
       "pctAnchor": true,
-      "tradeValEok": 4049,
+      "tradeValEok": 10332,
       "memo": "2026.12.21 종가 185,600원 (+4.21%) 확인 앵커. 거래대금은 예시 수치입니다."
     },
     {
@@ -388,11 +388,11 @@
       "name": "SK하이닉스",
       "code": "000660",
       "sector": "AI·반도체",
-      "price": 1206000,
+      "price": 1196000,
       "priceAnchor": true,
-      "pct": 2.03,
+      "pct": 1.18,
       "pctAnchor": true,
-      "tradeValEok": 2543,
+      "tradeValEok": 5959,
       "memo": "2026.12.21 종가 1,247,000원 (+1.80%) 확인 앵커. 거래대금은 예시 수치입니다."
     },
     {
@@ -400,11 +400,11 @@
       "name": "현대차",
       "code": "005380",
       "sector": "자동차/모빌리티",
-      "price": 324750,
+      "price": 317500,
       "priceAnchor": true,
-      "pct": 2.77,
+      "pct": 0.47,
       "pctAnchor": true,
-      "tradeValEok": 610,
+      "tradeValEok": 1272,
       "memo": "2026.12.21 종가 314,000원 (+15.23%) 확인 앵커. 거래대금은 예시 수치입니다."
     },
     {
@@ -412,11 +412,11 @@
       "name": "삼성전자우",
       "code": "005935",
       "sector": "AI·반도체",
-      "price": 157300,
+      "price": 155900,
       "priceAnchor": true,
-      "pct": 1.48,
+      "pct": 0.58,
       "pctAnchor": true,
-      "tradeValEok": 1221,
+      "tradeValEok": 2603,
       "memo": "2026.12.21 등락률 +5.83% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -424,11 +424,11 @@
       "name": "현대모비스",
       "code": "012330",
       "sector": "자동차/모빌리티",
-      "price": 456000,
+      "price": 447500,
       "priceAnchor": true,
-      "pct": 1.22,
+      "pct": -0.67,
       "pctAnchor": true,
-      "tradeValEok": 207,
+      "tradeValEok": 461,
       "memo": "2026.12.21 등락률 +8.50% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -436,11 +436,11 @@
       "name": "기아",
       "code": "000270",
       "sector": "자동차/모빌리티",
-      "price": 109800,
+      "price": 109200,
       "priceAnchor": true,
-      "pct": 2.62,
+      "pct": 2.06,
       "pctAnchor": true,
-      "tradeValEok": 135,
+      "tradeValEok": 307,
       "memo": "2026.12.21 등락률 +7.17% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -448,11 +448,11 @@
       "name": "레인보우로보틱스",
       "code": "277810",
       "sector": "로봇",
-      "price": 527000,
+      "price": 522000,
       "priceAnchor": true,
-      "pct": 0.96,
+      "pct": 0.0,
       "pctAnchor": true,
-      "tradeValEok": 47,
+      "tradeValEok": 132,
       "memo": "2026.12.21 등락률 +3.98% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -460,11 +460,11 @@
       "name": "로보티즈",
       "code": "108490",
       "sector": "로봇",
-      "price": 264000,
+      "price": 262500,
       "priceAnchor": true,
-      "pct": 0.19,
+      "pct": -0.38,
       "pctAnchor": true,
-      "tradeValEok": 22,
+      "tradeValEok": 62,
       "memo": "2026.12.21 등락률 +1.68% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -472,11 +472,11 @@
       "name": "두산에너빌리티",
       "code": "034020",
       "sector": "원전·전력인프라",
-      "price": 53900,
+      "price": 56400,
       "priceAnchor": true,
-      "pct": 3.85,
+      "pct": 8.67,
       "pctAnchor": true,
-      "tradeValEok": 309,
+      "tradeValEok": 1725,
       "memo": "원전·SMR·가스터빈 전력 인프라 대표 테마 종목 (예시)."
     },
     {
@@ -484,11 +484,11 @@
       "name": "한화에어로스페이스",
       "code": "012450",
       "sector": "방산",
-      "price": 743000,
+      "price": 748000,
       "priceAnchor": true,
-      "pct": 2.34,
+      "pct": 3.03,
       "pctAnchor": true,
-      "tradeValEok": 95,
+      "tradeValEok": 332,
       "memo": "해외 방산 수주 잔고 및 인도 일정 체크 (예시)."
     },
     {
@@ -496,11 +496,11 @@
       "name": "삼성바이오로직스",
       "code": "207940",
       "sector": "바이오·헬스케어",
-      "price": 1417000,
+      "price": 1425000,
       "priceAnchor": true,
-      "pct": 0.85,
+      "pct": 1.42,
       "pctAnchor": true,
-      "tradeValEok": 56,
+      "tradeValEok": 199,
       "memo": "CDMO 수주 잔고 및 비대면진료 제도 시행일 연계 체크 (예시)."
     }
   ],
@@ -541,29 +541,29 @@
         {
           "name": "팔로알토 네트웍스",
           "ticker": "PANW",
-          "pct": -0.08,
-          "price": 492.88,
+          "pct": 1.19,
+          "price": 493.26,
           "memo": "네트워크·클라우드 통합 보안 플랫폼 선두주."
         },
         {
           "name": "크라우드스트라이크",
           "ticker": "CRWD",
-          "pct": -1.04,
-          "price": 253.46,
+          "pct": 0.38,
+          "price": 256.12,
           "memo": "엔드포인트 보안 및 AI 위협 탐지 수요."
         },
         {
           "name": "포티넷",
           "ticker": "FTNT",
-          "pct": 0.82,
-          "price": 196.73,
+          "pct": 2.8,
+          "price": 195.13,
           "memo": "방화벽·OT 보안 솔루션 견조."
         },
         {
           "name": "클라우드플레어",
           "ticker": "NET",
-          "pct": -2.36,
-          "price": 388.59,
+          "pct": 6.18,
+          "price": 398.0,
           "memo": "엣지 네트워크 및 제로트러스트 보안."
         }
       ],
@@ -571,15 +571,15 @@
         {
           "name": "지스케일러",
           "ticker": "ZS",
-          "pct": -1.21,
-          "price": 282.74,
+          "pct": 0.61,
+          "price": 286.19,
           "memo": "제로트러스트 클라우드 보안."
         },
         {
           "name": "옥타",
           "ticker": "OKTA",
-          "pct": 0.77,
-          "price": 225.95,
+          "pct": 0.16,
+          "price": 224.23,
           "memo": "아이덴티티 접근 관리 솔루션."
         }
       ]
@@ -592,29 +592,29 @@
         {
           "name": "아이온큐",
           "ticker": "IONQ",
-          "pct": -9.74,
-          "price": 32.7,
+          "pct": -1.33,
+          "price": 36.23,
           "memo": "이온트랩 기반 양자컴퓨팅 대표 상장사."
         },
         {
           "name": "리게티컴퓨팅",
           "ticker": "RGTI",
-          "pct": -10.88,
-          "price": 11.39,
+          "pct": -3.26,
+          "price": 12.78,
           "memo": "초전도 양자 프로세서 개발, 변동성 유의."
         },
         {
           "name": "실SQ",
           "ticker": "LAES",
-          "pct": -11.19,
-          "price": 2.62,
+          "pct": -9.51,
+          "price": 2.95,
           "memo": "양자내성암호(PQC) 반도체 솔루션."
         },
         {
           "name": "디웨이브퀀텀",
           "ticker": "QBTS",
-          "pct": -10.58,
-          "price": 9.38,
+          "pct": 0.67,
+          "price": 10.49,
           "memo": "양자 어닐링 상용화 최적화 기업."
         }
       ],
@@ -622,15 +622,15 @@
         {
           "name": "퀀텀컴퓨팅",
           "ticker": "QUBT",
-          "pct": -5.77,
-          "price": 5.72,
+          "pct": -1.78,
+          "price": 6.07,
           "memo": "광자 기반 양자 솔루션."
         },
         {
           "name": "허니웰",
           "ticker": "HON",
-          "pct": -0.21,
-          "price": 229.11,
+          "pct": 0.92,
+          "price": 229.6,
           "memo": "자회사 퀀티넘 지분 가치 부각."
         }
       ]
@@ -643,29 +643,29 @@
         {
           "name": "애플",
           "ticker": "AAPL",
-          "pct": -0.14,
-          "price": 341.54,
+          "pct": 1.26,
+          "price": 342.01,
           "memo": "온디바이스 AI 생태계와 서비스 마진."
         },
         {
           "name": "마이크로소프트",
           "ticker": "MSFT",
-          "pct": 0.03,
-          "price": 458.91,
+          "pct": 1.46,
+          "price": 458.76,
           "memo": "애저(Azure) 성장률 및 AI 코파일럿."
         },
         {
           "name": "아마존",
           "ticker": "AMZN",
-          "pct": 1.19,
-          "price": 272.83,
+          "pct": 1.98,
+          "price": 269.62,
           "memo": "AWS 클라우드 수익성 및 커머스."
         },
         {
           "name": "테슬라",
           "ticker": "TSLA",
-          "pct": 0.16,
-          "price": 392.16,
+          "pct": -0.46,
+          "price": 391.54,
           "memo": "자율주행·ESS·휴머노이드 로봇."
         }
       ],
@@ -673,15 +673,15 @@
         {
           "name": "알파벳",
           "ticker": "GOOGL",
-          "pct": -0.08,
-          "price": 289.92,
+          "pct": 2.72,
+          "price": 290.16,
           "memo": "검색·유튜브 및 클라우드·AI 모델."
         },
         {
           "name": "메타",
           "ticker": "META",
-          "pct": 1.32,
-          "price": 732.04,
+          "pct": 1.41,
+          "price": 722.49,
           "memo": "AI 광고 효율화 및 오픈소스 모델."
         }
       ]
@@ -694,29 +694,29 @@
         {
           "name": "마이크론",
           "ticker": "MU",
-          "pct": -3.26,
-          "price": 773.91,
+          "pct": -0.79,
+          "price": 800.0,
           "memo": "HBM3E/HBM4 공급 확대 및 DRAM 업황."
         },
         {
           "name": "엔비디아",
           "ticker": "NVDA",
-          "pct": -4.6,
-          "price": 134.93,
+          "pct": 0.16,
+          "price": 141.44,
           "memo": "차세대 AI 가속기 플랫폼 표준."
         },
         {
           "name": "샌디스크",
           "ticker": "SNDK",
-          "pct": -6.0,
-          "price": 86.34,
+          "pct": -0.51,
+          "price": 91.85,
           "memo": "낸드플래시·엔터프라이즈 SSD 수요."
         },
         {
           "name": "인텔",
           "ticker": "INTC",
-          "pct": -3.94,
-          "price": 56.87,
+          "pct": 0.68,
+          "price": 59.2,
           "memo": "파운드리 구조조정 및 AI PC 전환."
         }
       ],
@@ -724,15 +724,15 @@
         {
           "name": "AMD",
           "ticker": "AMD",
-          "pct": -5.8,
-          "price": 475.64,
+          "pct": -1.54,
+          "price": 504.94,
           "memo": "데이터센터 GPU 및 서버 CPU."
         },
         {
           "name": "브로드컴",
           "ticker": "AVGO",
-          "pct": -2.71,
-          "price": 388.94,
+          "pct": 2.24,
+          "price": 399.79,
           "memo": "맞춤형 AI 칩(ASIC) 핵심 수혜."
         }
       ]
@@ -745,29 +745,29 @@
         {
           "name": "코어위브",
           "ticker": "CRWV",
-          "pct": -4.72,
-          "price": 52.27,
+          "pct": -1.17,
+          "price": 54.86,
           "memo": "GPU 특화 AI 클라우드 인프라."
         },
         {
           "name": "네비우스",
           "ticker": "NBIS",
-          "pct": -6.38,
-          "price": 93.03,
+          "pct": -6.4,
+          "price": 99.37,
           "memo": "유럽·북미 풀스택 AI 인프라."
         },
         {
           "name": "아이렌",
           "ticker": "IREN",
-          "pct": -8.59,
-          "price": 12.34,
+          "pct": -4.8,
+          "price": 13.5,
           "memo": "전력 확보 기반 데이터센터 확장."
         },
         {
           "name": "테라울프",
           "ticker": "WULF",
-          "pct": -4.43,
-          "price": 9.92,
+          "pct": -7.65,
+          "price": 10.38,
           "memo": "저탄소 전력 데이터센터 호스팅."
         }
       ],
@@ -775,15 +775,15 @@
         {
           "name": "사이퍼마이닝",
           "ticker": "CIFR",
-          "pct": -9.52,
-          "price": 6.65,
+          "pct": -6.25,
+          "price": 7.35,
           "memo": "고성능 컴퓨팅(HPC) 전환 기대."
         },
         {
           "name": "에퀴닉스",
           "ticker": "EQIX",
-          "pct": -0.06,
-          "price": 1054.42,
+          "pct": 0.07,
+          "price": 1055.02,
           "memo": "글로벌 데이터센터 리츠 대표주."
         }
       ]
@@ -796,29 +796,29 @@
         {
           "name": "GE버노바",
           "ticker": "GEV",
-          "pct": -2.79,
-          "price": 799.2,
+          "pct": 0.55,
+          "price": 822.17,
           "memo": "가스터빈·송배전망 글로벌 대장주."
         },
         {
           "name": "블룸에너지",
           "ticker": "BE",
-          "pct": -1.76,
-          "price": 207.01,
+          "pct": -1.01,
+          "price": 210.72,
           "memo": "데이터센터 현장 연료전지 공급."
         },
         {
           "name": "이튼",
           "ticker": "ETN",
-          "pct": -2.25,
-          "price": 329.44,
+          "pct": 0.51,
+          "price": 337.04,
           "memo": "전력 관리·변압 설비 수요 확대."
         },
         {
           "name": "버티브",
           "ticker": "VRT",
-          "pct": -6.85,
-          "price": 181.71,
+          "pct": 1.7,
+          "price": 195.08,
           "memo": "AI 서버 액체냉각·전원 솔루션."
         }
       ],
@@ -826,8 +826,8 @@
         {
           "name": "콴타서비스",
           "ticker": "PWR",
-          "pct": -0.81,
-          "price": 657.25,
+          "pct": 0.7,
+          "price": 662.64,
           "memo": "북미 전력망 시공 인프라."
         },
         {
@@ -847,29 +847,29 @@
         {
           "name": "스페이스X",
           "ticker": "SPCX",
-          "pct": -0.94,
-          "price": 150.35,
+          "pct": -1.45,
+          "price": 151.77,
           "memo": "글로벌 로켓 발사·스타링크 위성통신 리더 (NASDAQ: SPCX, 2026-06-12 상장, 시가총액 약 $2.06T)."
         },
         {
           "name": "로켓랩",
           "ticker": "RKLB",
-          "pct": -7.98,
-          "price": 56.24,
+          "pct": 1.99,
+          "price": 61.12,
           "memo": "소형 발사체 및 우주 시스템 수주."
         },
         {
           "name": "AST스페이스모바일",
           "ticker": "ASTS",
-          "pct": -8.25,
-          "price": 30.12,
+          "pct": 16.75,
+          "price": 32.83,
           "memo": "위성-스마트폰 직접통신(D2D)."
         },
         {
           "name": "플래닛랩스",
           "ticker": "PL",
-          "pct": -7.78,
-          "price": 13.04,
+          "pct": 6.88,
+          "price": 14.14,
           "memo": "지구관측 위성 데이터 구독 모델."
         }
       ],
@@ -877,15 +877,15 @@
         {
           "name": "인튜이티브머신스",
           "ticker": "LUNR",
-          "pct": -9.02,
-          "price": 10.19,
+          "pct": 3.51,
+          "price": 11.2,
           "memo": "달 착륙선·NASA 계약 모멘텀."
         },
         {
           "name": "레드와이어",
           "ticker": "RDW",
-          "pct": -6.45,
-          "price": 6.38,
+          "pct": 2.4,
+          "price": 6.82,
           "memo": "우주 인프라·태양전지판 부품."
         }
       ]
@@ -898,29 +898,29 @@
         {
           "name": "루멘텀",
           "ticker": "LITE",
-          "pct": -8.12,
-          "price": 632.87,
+          "pct": -0.35,
+          "price": 688.78,
           "memo": "초고속 광트랜시버·레이저 부품."
         },
         {
           "name": "아리스타",
           "ticker": "ANET",
-          "pct": -1.89,
-          "price": 226.3,
+          "pct": 1.98,
+          "price": 230.67,
           "memo": "AI 데이터센터 이더넷 스위치."
         },
         {
           "name": "코히런트",
           "ticker": "COHR",
-          "pct": -12.62,
-          "price": 248.63,
+          "pct": -3.0,
+          "price": 284.54,
           "memo": "800G/1.6T 광모듈 핵심 공급사."
         },
         {
           "name": "코닝",
           "ticker": "GLW",
-          "pct": -3.38,
-          "price": 106.99,
+          "pct": -0.8,
+          "price": 110.73,
           "memo": "광섬유 케이블 수요 구조적 증가."
         }
       ],
@@ -928,15 +928,15 @@
         {
           "name": "시에나",
           "ticker": "CIEN",
-          "pct": -7.36,
-          "price": 271.96,
+          "pct": 0.09,
+          "price": 293.56,
           "memo": "광네트워크 전송 장비."
         },
         {
           "name": "파브린",
           "ticker": "FN",
-          "pct": -6.42,
-          "price": 350.93,
+          "pct": -3.2,
+          "price": 375.0,
           "memo": "광통신 모듈 위탁생산."
         }
       ]
@@ -949,29 +949,29 @@
         {
           "name": "어플라이드머티리얼즈",
           "ticker": "AMAT",
-          "pct": -5.6,
-          "price": 299.95,
+          "pct": -3.2,
+          "price": 317.75,
           "memo": "증착·식각 등 종합 전공정 장비."
         },
         {
           "name": "램리서치",
           "ticker": "LRCX",
-          "pct": -5.78,
-          "price": 180.08,
+          "pct": -3.07,
+          "price": 191.13,
           "memo": "HBM·고단 낸드 식각 장비 강자."
         },
         {
           "name": "ASML",
           "ticker": "ASML",
-          "pct": -4.16,
-          "price": 1350.0,
+          "pct": -1.8,
+          "price": 1408.56,
           "memo": "EUV 노광장비 독점 공급사."
         },
         {
           "name": "KLA",
           "ticker": "KLAC",
-          "pct": -5.88,
-          "price": 138.4,
+          "pct": -3.78,
+          "price": 147.04,
           "memo": "미세공정 수율 계측·검사 장비."
         }
       ],
@@ -979,15 +979,15 @@
         {
           "name": "엔테그리스",
           "ticker": "ENTG",
-          "pct": -7.72,
-          "price": 144.72,
+          "pct": -1.95,
+          "price": 156.83,
           "memo": "반도체 공정 핵심 소재·필터."
         },
         {
           "name": "온투이노베이션",
           "ticker": "ONTO",
-          "pct": -8.08,
-          "price": 168.99,
+          "pct": -2.4,
+          "price": 183.84,
           "memo": "첨단 패키징 검사 장비."
         }
       ]
@@ -1000,29 +1000,29 @@
         {
           "name": "스트래티지",
           "ticker": "MSTR",
-          "pct": 6.09,
-          "price": 61.51,
+          "pct": -1.98,
+          "price": 57.98,
           "memo": "비트코인 보유량 레버리지 연동."
         },
         {
           "name": "로빈후드",
           "ticker": "HOOD",
-          "pct": 0.35,
-          "price": 75.31,
+          "pct": 2.61,
+          "price": 75.05,
           "memo": "리테일 주식·코인 거래 활성화."
         },
         {
           "name": "코인베이스",
           "ticker": "COIN",
-          "pct": 0.26,
-          "price": 97.08,
+          "pct": 3.37,
+          "price": 96.83,
           "memo": "미국 대표 가상자산 거래소·수탁."
         },
         {
           "name": "소파이",
           "ticker": "SOFI",
-          "pct": -0.61,
-          "price": 12.98,
+          "pct": -0.53,
+          "price": 13.06,
           "memo": "디지털 뱅킹·대출·핀테크 플랫폼."
         }
       ],
@@ -1030,15 +1030,15 @@
         {
           "name": "페이팔",
           "ticker": "PYPL",
-          "pct": 0.35,
-          "price": 55.62,
+          "pct": 0.09,
+          "price": 55.42,
           "memo": "스테이블코인·결제 생태계."
         },
         {
           "name": "마라홀딩스",
           "ticker": "MARA",
-          "pct": -0.44,
-          "price": 4.55,
+          "pct": -9.33,
+          "price": 4.57,
           "memo": "비트코인 채굴 및 전력 인프라."
         }
       ]
@@ -1051,29 +1051,29 @@
         {
           "name": "컨스텔레이션에너지",
           "ticker": "CEG",
-          "pct": -0.33,
-          "price": 279.81,
+          "pct": 2.58,
+          "price": 280.73,
           "memo": "미국 최대 원전 전력 공급 사업자."
         },
         {
           "name": "오클로",
           "ticker": "OKLO",
-          "pct": -6.81,
-          "price": 20.39,
+          "pct": -0.05,
+          "price": 21.88,
           "memo": "차세대 고속로 SMR 개발 기업."
         },
         {
           "name": "BWX테크놀로지",
           "ticker": "BWXT",
-          "pct": -0.42,
-          "price": 137.54,
+          "pct": 1.55,
+          "price": 138.12,
           "memo": "원자로 부품·국방 원자력 공급."
         },
         {
           "name": "카메코",
           "ticker": "CCJ",
-          "pct": -1.02,
-          "price": 66.69,
+          "pct": -0.62,
+          "price": 67.38,
           "memo": "글로벌 우라늄 채굴·정련 대장주."
         }
       ],
@@ -1081,15 +1081,15 @@
         {
           "name": "뉴스케일파워",
           "ticker": "SMR",
-          "pct": -9.3,
-          "price": 2.73,
+          "pct": -2.9,
+          "price": 3.01,
           "memo": "NRC 인증 SMR 설계 기업."
         },
         {
           "name": "비스트라",
           "ticker": "VST",
-          "pct": -0.46,
-          "price": 148.22,
+          "pct": 6.46,
+          "price": 148.9,
           "memo": "AI 데이터센터향 원전·가스 발전."
         }
       ]
@@ -1102,29 +1102,29 @@
         {
           "name": "일라이릴리",
           "ticker": "LLY",
-          "pct": 0.55,
-          "price": 1321.72,
+          "pct": -0.04,
+          "price": 1314.47,
           "memo": "GLP-1 비만·당뇨 치료제 선두."
         },
         {
           "name": "암젠",
           "ticker": "AMGN",
-          "pct": -0.67,
-          "price": 466.96,
+          "pct": -1.14,
+          "price": 470.13,
           "memo": "차세대 비만치료제 파이프라인 체크."
         },
         {
           "name": "화이자",
           "ticker": "PFE",
-          "pct": 0.61,
-          "price": 26.27,
+          "pct": 1.24,
+          "price": 26.11,
           "memo": "배당 방어력 및 신약 포트폴리오."
         },
         {
           "name": "노보노디스크",
           "ticker": "NVO",
-          "pct": 1.65,
-          "price": 38.77,
+          "pct": -0.91,
+          "price": 38.14,
           "memo": "위고비·오젬픽 글로벌 점유율."
         }
       ],
@@ -1132,15 +1132,15 @@
         {
           "name": "버텍스",
           "ticker": "VRTX",
-          "pct": -1.28,
-          "price": 517.44,
+          "pct": -0.16,
+          "price": 524.14,
           "memo": "희귀질환·비마약성 진통제 기대."
         },
         {
           "name": "리제네론",
           "ticker": "REGN",
-          "pct": 0.23,
-          "price": 1032.19,
+          "pct": -0.0,
+          "price": 1029.86,
           "memo": "면역·안과 질환 바이오 대장주."
         }
       ]
