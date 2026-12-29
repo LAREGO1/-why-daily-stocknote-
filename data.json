@@ -3,7 +3,7 @@
     "brand": "WHY DAILY 증시노트",
     "version": "2.0",
     "referenceDate": "2026-12-29",
-    "updatedAt": "2026.12.29 07:10 KST",
+    "updatedAt": "2026.12.29 13:13 KST",
     "dataMode": "live_scheduled_json",
     "note": "주요 지수·선물·매크로·국내/미국 종목은 정기 자동 갱신되며, 수급·일정·공모주·야간선물·밸류업 등 일부 항목은 수동/참고 데이터입니다."
   },
@@ -17,9 +17,9 @@
       "id": "kospi",
       "name": "코스피",
       "code": "KS11",
-      "value": "5,246.43",
-      "change": "+22.99",
-      "pct": 0.44,
+      "value": "5,221.93",
+      "change": "+82.84",
+      "pct": 1.61,
       "isAnchor": true,
       "featured": true,
       "note": "2026.12.21 마감 기준 앵커"
@@ -28,9 +28,9 @@
       "id": "kosdaq",
       "name": "코스닥",
       "code": "KQ11",
-      "value": "737.23",
-      "change": "-3.30",
-      "pct": -0.45,
+      "value": "753.38",
+      "change": "+15.68",
+      "pct": 2.13,
       "isAnchor": true,
       "featured": true,
       "note": "2026.12.21 마감 기준 앵커"
@@ -94,9 +94,9 @@
       "id": "n225",
       "name": "닛케이225",
       "code": "^N225 · 일본",
-      "value": "60,245.04",
-      "change": "-370.35",
-      "pct": -0.61,
+      "value": "60,481.79",
+      "change": "+534.52",
+      "pct": 0.89,
       "isAnchor": true,
       "featured": false,
       "note": "샘플/예시 데이터 (일본 대표 지수)"
@@ -105,9 +105,9 @@
       "id": "sse",
       "name": "상해종합",
       "code": "000001.SS · 중국",
-      "value": "3,557.74",
-      "change": "-25.99",
-      "pct": -0.73,
+      "value": "3,562.14",
+      "change": "+8.47",
+      "pct": 0.24,
       "isAnchor": true,
       "featured": false,
       "note": "샘플/예시 데이터 (중국 대표 지수)"
@@ -130,9 +130,9 @@
       "id": "nqf",
       "name": "나스닥100 선물",
       "code": "NQ=F",
-      "value": "28,201.00",
-      "change": "-71.50",
-      "pct": -0.25,
+      "value": "28,217.25",
+      "change": "-55.25",
+      "pct": -0.2,
       "isNight": false,
       "badge": "자동 갱신"
     },
@@ -140,9 +140,9 @@
       "id": "k200f",
       "name": "코스피200 선물",
       "code": "K200F",
-      "value": "778.70",
-      "change": "-18.05",
-      "pct": -2.27,
+      "value": "799.65",
+      "change": "+20.95",
+      "pct": 2.69,
       "isNight": false,
       "badge": "자동 갱신"
     },
@@ -150,9 +150,9 @@
       "id": "kq150f",
       "name": "코스닥150 선물 (지수 연동)",
       "code": "KQI150",
-      "value": "1,183.81",
-      "change": "+2.70",
-      "pct": 0.23,
+      "value": "1,215.28",
+      "change": "+31.47",
+      "pct": 2.66,
       "isNight": false,
       "badge": "자동 갱신 (지수 연동)"
     },
@@ -194,10 +194,10 @@
       "id": "kr10y",
       "label": "한국 10년물 국채금리",
       "cat": "채권 · KR10YT=RR",
-      "value": "3.62%",
-      "numericVal": 3.62,
-      "change": "-0.02%p",
-      "pct": -0.58,
+      "value": "3.69%",
+      "numericVal": 3.69,
+      "change": "+0.06%p",
+      "pct": 1.74,
       "isAnchor": true,
       "spark": [
         3.68,
@@ -206,19 +206,19 @@
         3.64,
         3.64,
         3.62,
-        3.62
+        3.69
       ],
-      "range": "3.62% ~ 3.68%",
+      "range": "3.62% ~ 3.69%",
       "comment": "국내 장기 성장 기대와 물가·재정 수급을 반영하는 대표 장기 지표입니다."
     },
     {
       "id": "dxy",
       "label": "달러인덱스 (DXY)",
       "cat": "외환 · DX-Y.NYB",
-      "value": "106.43",
-      "numericVal": 106.43,
-      "change": "+0.37",
-      "pct": 0.35,
+      "value": "106.45",
+      "numericVal": 106.45,
+      "change": "+0.39",
+      "pct": 0.37,
       "isAnchor": true,
       "spark": [
         106.05,
@@ -227,7 +227,7 @@
         106.11,
         106.37,
         106.06,
-        106.43
+        106.45
       ],
       "range": "102.2 ~ 104.1",
       "comment": "주요 6개 통화 대비 달러 강도를 나타내며, 신흥국 증시와 원자재 가격에 역상관 경향을 보입니다."
@@ -236,19 +236,19 @@
       "id": "usdkrw",
       "label": "원·달러 환율",
       "cat": "외환 · 15:30 마감",
-      "value": "1,338.8원",
-      "numericVal": 1338.8,
-      "change": "+2.5원",
-      "pct": 0.19,
+      "value": "1,332.3원",
+      "numericVal": 1332.3,
+      "change": "-1.0원",
+      "pct": -0.07,
       "isAnchor": true,
       "spark": [
-        1353.2,
         1338.8,
         1342.4,
         1331.5,
         1336.3,
         1336.2,
-        1338.8
+        1333.2,
+        1332.3
       ],
       "range": "1,326 ~ 1,352원",
       "comment": "2026.12.21 15:30 정규장 마감 기준(1,332.4원, -5.7원) 확인된 앵커 수치입니다."
@@ -257,10 +257,10 @@
       "id": "btc",
       "label": "비트코인 (BTC)",
       "cat": "가상자산",
-      "value": "$48,691",
-      "numericVal": 48691.0,
-      "change": "-$546",
-      "pct": -1.11,
+      "value": "$49,162",
+      "numericVal": 49162.0,
+      "change": "-$74",
+      "pct": -0.15,
       "isAnchor": true,
       "spark": [
         47984.0,
@@ -269,7 +269,7 @@
         49856.0,
         49298.0,
         49237.0,
-        48691.0
+        49162.0
       ],
       "range": "$96,500 ~ $104,800",
       "comment": "12월 21일 디지털자산 과세 워킹그룹 출범 등 정책 뉴스와 함께 글로벌 위험선호 심리를 점검하는 지표입니다."
@@ -278,10 +278,10 @@
       "id": "wti",
       "label": "WTI 국제유가",
       "cat": "에너지",
-      "value": "$80.12",
-      "numericVal": 80.12,
-      "change": "-$0.81",
-      "pct": -1.0,
+      "value": "$80.94",
+      "numericVal": 80.94,
+      "change": "+$0.01",
+      "pct": 0.01,
       "isAnchor": true,
       "spark": [
         81.51,
@@ -290,7 +290,7 @@
         84.34,
         81.29,
         80.93,
-        80.12
+        80.94
       ],
       "range": "$68.90 ~ $73.40",
       "comment": "동절기 수요와 산유국 공급 변수에 따른 물가 경로를 체크합니다."
@@ -299,10 +299,10 @@
       "id": "gold",
       "label": "금 (Gold)",
       "cat": "귀금속",
-      "value": "$3,607.0",
-      "numericVal": 3607.0,
-      "change": "-$39.7",
-      "pct": -1.09,
+      "value": "$3,622.6",
+      "numericVal": 3622.6,
+      "change": "-$24.1",
+      "pct": -0.66,
       "isAnchor": true,
       "spark": [
         3734.6,
@@ -311,7 +311,7 @@
         3607.3,
         3618.6,
         3646.7,
-        3607.0
+        3622.6
       ],
       "range": "$2,680 ~ $2,768",
       "comment": "실질금리 방향과 글로벌 중앙은행 수요가 지지하는 대표 안전자산입니다."
@@ -376,11 +376,11 @@
       "name": "삼성전자",
       "code": "005930",
       "sector": "AI·반도체",
-      "price": 178700,
+      "price": 180600,
       "priceAnchor": true,
-      "pct": -2.72,
+      "pct": 1.06,
       "pctAnchor": true,
-      "tradeValEok": 35059,
+      "tradeValEok": 15035,
       "memo": "2026.12.21 종가 185,600원 (+4.21%) 확인 앵커. 거래대금은 예시 수치입니다."
     },
     {
@@ -388,11 +388,11 @@
       "name": "SK하이닉스",
       "code": "000660",
       "sector": "AI·반도체",
-      "price": 1134000,
+      "price": 1167000,
       "priceAnchor": true,
-      "pct": -3.74,
+      "pct": 2.91,
       "pctAnchor": true,
-      "tradeValEok": 31254,
+      "tradeValEok": 15330,
       "memo": "2026.12.21 종가 1,247,000원 (+1.80%) 확인 앵커. 거래대금은 예시 수치입니다."
     },
     {
@@ -400,11 +400,11 @@
       "name": "현대차",
       "code": "005380",
       "sector": "자동차/모빌리티",
-      "price": 311000,
+      "price": 317000,
       "priceAnchor": true,
-      "pct": -4.75,
+      "pct": 1.93,
       "pctAnchor": true,
-      "tradeValEok": 2877,
+      "tradeValEok": 1270,
       "memo": "2026.12.21 종가 314,000원 (+15.23%) 확인 앵커. 거래대금은 예시 수치입니다."
     },
     {
@@ -412,11 +412,11 @@
       "name": "삼성전자우",
       "code": "005935",
       "sector": "AI·반도체",
-      "price": 153100,
+      "price": 150600,
       "priceAnchor": true,
-      "pct": -2.48,
+      "pct": -1.63,
       "pctAnchor": true,
-      "tradeValEok": 8459,
+      "tradeValEok": 5302,
       "memo": "2026.12.21 등락률 +5.83% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -424,11 +424,11 @@
       "name": "현대모비스",
       "code": "012330",
       "sector": "자동차/모빌리티",
-      "price": 450500,
+      "price": 456000,
       "priceAnchor": true,
-      "pct": -2.17,
+      "pct": 1.22,
       "pctAnchor": true,
-      "tradeValEok": 1378,
+      "tradeValEok": 571,
       "memo": "2026.12.21 등락률 +8.50% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -436,11 +436,11 @@
       "name": "기아",
       "code": "000270",
       "sector": "자동차/모빌리티",
-      "price": 108900,
+      "price": 108700,
       "priceAnchor": true,
-      "pct": -2.33,
+      "pct": -0.18,
       "pctAnchor": true,
-      "tradeValEok": 568,
+      "tradeValEok": 239,
       "memo": "2026.12.21 등락률 +7.17% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -448,11 +448,11 @@
       "name": "레인보우로보틱스",
       "code": "277810",
       "sector": "로봇",
-      "price": 539000,
+      "price": 540000,
       "priceAnchor": true,
-      "pct": 0.56,
+      "pct": 0.19,
       "pctAnchor": true,
-      "tradeValEok": 700,
+      "tradeValEok": 283,
       "memo": "2026.12.21 등락률 +3.98% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -462,9 +462,9 @@
       "sector": "로봇",
       "price": 286500,
       "priceAnchor": true,
-      "pct": 7.91,
+      "pct": 0.0,
       "pctAnchor": true,
-      "tradeValEok": 1300,
+      "tradeValEok": 275,
       "memo": "2026.12.21 등락률 +1.68% 확인 앵커 (현재가·거래대금 예시)."
     },
     {
@@ -472,11 +472,11 @@
       "name": "두산에너빌리티",
       "code": "034020",
       "sector": "원전·전력인프라",
-      "price": 53300,
+      "price": 55300,
       "priceAnchor": true,
-      "pct": -2.91,
+      "pct": 3.75,
       "pctAnchor": true,
-      "tradeValEok": 898,
+      "tradeValEok": 469,
       "memo": "원전·SMR·가스터빈 전력 인프라 대표 테마 종목 (예시)."
     },
     {
@@ -484,11 +484,11 @@
       "name": "한화에어로스페이스",
       "code": "012450",
       "sector": "방산",
-      "price": 735000,
+      "price": 775000,
       "priceAnchor": true,
-      "pct": -0.27,
+      "pct": 5.44,
       "pctAnchor": true,
-      "tradeValEok": 609,
+      "tradeValEok": 480,
       "memo": "해외 방산 수주 잔고 및 인도 일정 체크 (예시)."
     },
     {
@@ -496,11 +496,11 @@
       "name": "삼성바이오로직스",
       "code": "207940",
       "sector": "바이오·헬스케어",
-      "price": 1464000,
+      "price": 1450000,
       "priceAnchor": true,
-      "pct": 2.66,
+      "pct": -0.96,
       "pctAnchor": true,
-      "tradeValEok": 748,
+      "tradeValEok": 315,
       "memo": "CDMO 수주 잔고 및 비대면진료 제도 시행일 연계 체크 (예시)."
     }
   ],
